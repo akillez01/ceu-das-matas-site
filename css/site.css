@@ -1,0 +1,322 @@
+/* Céu das Matas · site institucional
+   Marca: petróleo #003B4D (ação), verde do selo #1F4A2C (mata), dourado #D4AF37 só no selo.
+   Playfair Display só no nome da casa; Open Sans no resto. Ver DESIGN.md. */
+
+@font-face {
+  font-family: "Open Sans";
+  src: url("../fonts/open-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Open Sans";
+  src: url("../fonts/open-sans-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 300 800;
+  font-display: swap;
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Playfair Display";
+  src: url("../fonts/playfair-display-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  /* cor */
+  --ceu: #EEF3F4;        /* fundo claro: o céu */
+  --ceu-2: #DCE6E2;      /* um degrau abaixo do céu */
+  --tinta: #0F2A24;      /* texto corrido */
+  --petroleo: #003B4D;   /* ação e o nome sobre o céu */
+  --mata: #1F4A2C;       /* o verde do selo */
+  --mata-funda: #15361F; /* campo do contato */
+  --sobre-mata: #EEF3F4;
+  --suave: #45605A;      /* notas secundárias sobre o céu */
+  --suave-mata: #B9CDBF; /* notas secundárias sobre a mata */
+
+  /* tipo */
+  --texto: "Open Sans", system-ui, sans-serif;
+  --marca: "Playfair Display", Georgia, serif;
+  --t-nome: clamp(64px, 12.5vw, 200px);
+  --t-cartaz: clamp(44px, 7.2vw, 116px);
+  --t-titulo: clamp(30px, 3.2vw, 46px);
+  --t-lead: 21px;
+  --t-corpo: 18px;
+  --t-nota: 15px;
+
+  /* espaço */
+  --m: clamp(16px, 2.2vw, 32px);
+  --secao: clamp(96px, 12vw, 200px);
+
+  /* movimento */
+  --rapido: 160ms;
+  --saida: cubic-bezier(.2, .7, .2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--ceu);
+  color: var(--tinta);
+  font: 400 var(--t-corpo)/1.55 var(--texto);
+  text-rendering: optimizeLegibility;
+}
+img { display: block; max-width: 100%; height: auto; }
+ul, dl, dd, figure, h1, h2, h3, p { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1.5px; }
+:focus-visible { outline: 3px solid var(--petroleo); outline-offset: 3px; }
+.contato :focus-visible, .ladrilho--mata :focus-visible, .ladrilho--petroleo :focus-visible { outline-color: var(--ceu); }
+::selection { background: var(--mata); color: var(--sobre-mata); }
+
+.pular {
+  position: absolute; left: var(--m); top: -100px; z-index: 10;
+  background: var(--petroleo); color: var(--ceu); padding: 10px 16px; font-weight: 600;
+}
+.pular:focus { top: var(--m); }
+
+/* ---------- botão ---------- */
+.botao {
+  display: inline-flex; align-items: center; min-height: 44px;
+  padding: 10px 20px;
+  background: var(--petroleo); color: var(--ceu);
+  font-weight: 700; font-size: var(--t-nota); text-decoration: none;
+  border-radius: 0;
+  transition: transform var(--rapido) var(--saida), background-color var(--rapido) linear;
+}
+.botao:hover { background: #00506A; transform: translateY(-2px); }
+.botao:active { transform: translateY(0) scale(.98); }
+
+/* ---------- topo: a linha d'água ---------- */
+.hero {
+  position: relative;
+  height: 100svh; min-height: 560px;
+  overflow: hidden;
+  --linha-dagua: 50%;
+}
+.hero__campo { position: absolute; left: 0; right: 0; pointer-events: none; }
+.hero__campo--ceu { top: 0; height: var(--linha-dagua); background: var(--ceu); }
+.hero__campo--mata { top: var(--linha-dagua); bottom: 0; background: var(--mata); }
+
+.hero__nome {
+  position: absolute; left: 0; right: 0; z-index: 1;
+  /* a linha d'água corta o meio da segunda linha: 1ª linha (.9em) + respiro (.02em) + meia linha (.45em) */
+  top: calc(var(--linha-dagua) - 1.37em);
+  font: 900 var(--t-nome)/.9 var(--marca);
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--petroleo);
+}
+.linha { display: block; overflow: hidden; padding-bottom: .02em; }
+.linha__dentro { display: block; position: relative; }
+/* a metade de baixo de MATAS, já dentro da mata, é a mesma linha repintada em claro */
+.linha__dentro[data-t]::after {
+  content: attr(data-t);
+  position: absolute; inset: 0;
+  color: var(--sobre-mata);
+  clip-path: inset(50% 0 0 0);
+}
+
+.barra {
+  position: absolute; top: var(--m); left: var(--m); right: var(--m);
+  display: flex; align-items: center; gap: 28px;
+  z-index: 2;
+}
+.barra__marca {
+  display: inline-flex; align-items: center; gap: 12px;
+  margin-right: auto; text-decoration: none;
+  font-weight: 600; font-size: var(--t-nota); color: var(--petroleo);
+}
+.barra__marca img { width: 48px; height: 48px; transition: transform 400ms var(--saida); }
+.barra__marca:hover img { transform: rotate(-8deg); }
+.barra__links { display: flex; gap: 24px; font-size: var(--t-nota); font-weight: 600; }
+.barra__links a { color: var(--petroleo); text-decoration: none; }
+.barra__links a:hover { text-decoration: underline; }
+
+.hero__frase {
+  position: absolute; left: var(--m); right: var(--m); bottom: 40px;
+  max-width: 34em; margin: 0 auto;
+  text-align: center;
+  font-size: var(--t-lead); line-height: 1.45;
+  color: var(--sobre-mata);
+}
+
+/* ---------- calendário: o cartaz ---------- */
+.calendario { padding: var(--secao) var(--m) 0; }
+.calendario__topo {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 32px var(--m);
+  align-items: end; margin-bottom: 56px;
+}
+.calendario h2 { font: 700 var(--t-titulo)/1.1 var(--texto); letter-spacing: -.01em; color: var(--petroleo); }
+.calendario__proximo { font-size: var(--t-lead); line-height: 1.45; max-width: 30em; justify-self: end; }
+.calendario__proximo strong { color: var(--mata); }
+
+.cartaz__item {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 24px;
+  padding: 10px 0;
+  transition: color var(--rapido) linear;
+}
+.cartaz__item + .cartaz__item { margin-top: 2px; }
+.cartaz__nome {
+  font: 800 var(--t-cartaz)/.95 var(--texto);
+  letter-spacing: -.035em;
+  transition: transform 300ms var(--saida);
+}
+.cartaz__item:hover { color: var(--mata); }
+.cartaz__item:hover .cartaz__nome { transform: translateX(10px); }
+.cartaz__fato {
+  display: grid; gap: 2px; text-align: right;
+  font-size: var(--t-corpo); line-height: 1.4; font-variant-numeric: tabular-nums;
+  flex: 0 0 auto; max-width: 22em;
+}
+.cartaz__fato strong { font-weight: 700; }
+.cartaz__item.e-passado { color: #5B6F6A; }
+.cartaz__item.e-proximo { color: var(--mata); }
+.cartaz__item.e-proximo .cartaz__fato strong::after { content: " · próximo"; }
+
+/* ---------- o rio: o descanso da página ---------- */
+.rio { margin: var(--secao) 0 0; }
+.rio__quadro { height: min(78svh, 820px); overflow: hidden; background: #16140F; }
+.rio__foto { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; transform-origin: 50% 50%; }
+.rio figcaption { display: flex; justify-content: space-between; gap: 24px; padding: 14px var(--m) 0; font-size: var(--t-nota); color: var(--suave); }
+
+/* ---------- a casa ---------- */
+.casa { padding: var(--secao) var(--m) 0; }
+.casa__linha { display: grid; grid-template-columns: 34% 1fr; gap: 40px 0; }
+.casa__linha--registro { grid-template-columns: 34% minmax(0, 300px) minmax(0, 300px); column-gap: 64px; margin-top: 120px; }
+.casa__fatos { padding-right: var(--m); }
+.casa h2 { font: 700 var(--t-titulo)/1.1 var(--texto); color: var(--petroleo); letter-spacing: -.01em; margin-bottom: 28px; }
+.casa dl { display: grid; gap: 18px; }
+.casa dt { font-size: var(--t-nota); color: var(--suave); }
+.casa dd { font-size: var(--t-corpo); font-weight: 600; }
+.casa__texto { font-size: var(--t-lead); line-height: 1.5; max-width: 36em; }
+.casa__rotulo { font: 700 var(--t-corpo)/1.4 var(--texto); }
+.registro li {
+  display: flex; justify-content: space-between; gap: 16px;
+  padding: 6px 0; font-size: var(--t-corpo);
+}
+.registro li span:last-child { color: var(--suave); font-variant-numeric: tabular-nums; }
+
+/* ---------- da mata: o mural ---------- */
+.mata { padding: var(--secao) 8px 0; }
+.mural { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.ladrilho {
+  position: relative; aspect-ratio: 1; overflow: hidden;
+  display: grid; place-items: center; text-align: center;
+}
+.ladrilho--mata { background: var(--mata); color: var(--sobre-mata); }
+.ladrilho--claro { background: var(--ceu-2); color: var(--tinta); }
+.ladrilho--petroleo { background: var(--petroleo); color: var(--ceu); }
+.ladrilho--link { background: var(--ceu-2); }
+.ladrilho--link a {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  text-decoration: none; color: var(--petroleo);
+}
+.ladrilho--link:hover .ladrilho__palavra { text-decoration: underline; text-decoration-thickness: 4px; }
+.ladrilho__palavra { font: 800 var(--t-titulo)/1 var(--texto); letter-spacing: -.03em; }
+.ladrilho__legenda {
+  position: absolute; left: 12px; right: 12px; bottom: 18px;
+  font-size: var(--t-nota); line-height: 1.35;
+}
+.ladrilho--mata .ladrilho__legenda { color: var(--suave-mata); }
+.ladrilho--petroleo .ladrilho__legenda { color: #B7CCD3; }
+.ladrilho--foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--saida); }
+.ladrilho--foto:hover img { transform: scale(1.04); }
+.ladrilho__etiqueta {
+  position: absolute; left: 12px; bottom: 12px;
+  background: var(--ceu); color: var(--tinta);
+  padding: 4px 10px; font-size: var(--t-nota); font-weight: 600;
+}
+
+/* ---------- contato ---------- */
+.contato {
+  margin-top: var(--secao);
+  min-height: 100svh;
+  display: grid; grid-template-rows: auto 1fr auto;
+  padding: var(--m);
+  background: var(--mata-funda); color: var(--sobre-mata);
+}
+.contato__topo { max-width: 26em; padding-top: 8px; }
+.contato h2 { font: 700 var(--t-titulo)/1.1 var(--texto); margin-bottom: 14px; }
+.contato__topo p { font-size: var(--t-lead); line-height: 1.45; }
+.contato__arroba {
+  align-self: end; justify-self: start;
+  margin-bottom: 12vh;
+  font: 300 var(--t-nome)/1 var(--texto);
+  letter-spacing: -.045em;
+  text-decoration: none;
+  transition: color var(--rapido) linear;
+}
+.contato__arroba:hover { color: #9FD3AE; }
+.contato__pe { display: flex; justify-content: space-between; gap: 24px; font-size: var(--t-corpo); line-height: 1.6; }
+.contato__pe p:last-child { text-align: right; }
+.contato__pe a:hover { color: #9FD3AE; }
+
+/* ---------- rodapé ---------- */
+.rodape { padding: 136px var(--m) 32px; background: var(--ceu); color: var(--petroleo); min-height: 80svh; display: flex; flex-direction: column; }
+.rodape__nome {
+  font: 900 clamp(40px, 10.2vw, 172px)/.9 var(--marca);
+  letter-spacing: -.02em; text-transform: uppercase; white-space: nowrap;
+}
+.rodape__linha {
+  display: grid; grid-template-columns: 5fr 2fr 5fr; gap: 32px var(--m);
+  margin-top: 72px;
+}
+.rodape__lugares { display: grid; gap: 6px; font-size: var(--t-lead); font-weight: 600; }
+.rodape__lugares a, .rodape__secoes a { text-decoration: none; }
+.rodape__lugares a:hover, .rodape__secoes a:hover { text-decoration: underline; }
+.rodape__secoes { display: grid; gap: 8px; align-content: start; font-size: var(--t-corpo); font-weight: 600; }
+.creditos { font-size: var(--t-corpo); line-height: 1.55; color: var(--tinta); }
+.rodape__fim { display: flex; justify-content: space-between; margin-top: auto; padding-top: 96px; font-size: var(--t-nota); }
+
+/* ---------- celular e tablet ---------- */
+@media (max-width: 900px) {
+  .barra__links { display: none; }
+  .calendario__topo { grid-template-columns: 1fr; }
+  .calendario__proximo { justify-self: start; }
+  .casa__linha, .casa__linha--registro { grid-template-columns: 1fr 1fr; column-gap: 32px; }
+  .casa__fatos { grid-column: 1 / -1; padding: 0; }
+  .casa__texto { grid-column: 1 / -1; }
+  .casa__rotulo { grid-column: 1 / -1; }
+  .rodape__linha { grid-template-columns: 1fr 1fr; }
+  .creditos { grid-column: 1 / -1; }
+  .contato { min-height: 72svh; }
+}
+@media (max-width: 640px) {
+  .hero { --linha-dagua: 46%; }
+  :root { --t-nome: 17vw; }
+  .botao { padding: 8px 14px; }
+  .barra__marca span { display: none; }
+  .barra__marca img { width: 40px; height: 40px; }
+  .hero__frase { text-align: left; font-size: 18px; bottom: 28px; }
+
+  .cartaz__item { display: block; padding: 0 0 48px; }
+  .cartaz__nome { display: block; font-size: 12vw; }
+  .cartaz__fato { text-align: left; margin-top: 6px; }
+
+  .rio figcaption { flex-direction: column; gap: 4px; }
+  .casa__linha, .casa__linha--registro { grid-template-columns: 1fr; }
+  .casa dl { grid-template-columns: 1fr 1fr; }
+  .casa__linha--registro { margin-top: 72px; row-gap: 40px; }
+
+  .mata { padding-left: 6px; padding-right: 6px; }
+  .mural { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .ladrilho__legenda { bottom: 12px; line-height: 1.25; }
+
+  .contato { min-height: 86svh; }
+  .contato__arroba { font-size: 12vw; margin-bottom: 8vh; }
+  .contato__pe { flex-direction: column; gap: 12px; }
+  .contato__pe p:last-child { text-align: left; }
+
+  .rodape__nome { font-size: var(--t-nome); white-space: normal; }
+  .rodape__linha { grid-template-columns: 1fr; }
+}
+
+/* ---------- movimento: estados iniciais só quando o script roda ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 1ms !important; }
+}
