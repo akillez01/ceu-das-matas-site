@@ -4,16 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Céu das Matas · Igreja do Santo Daime em Manaus</title>
-  <meta name="description" content="Céu das Matas, igreja do Santo Daime no Tarumã, em Manaus. Calendário de trabalhos, hinários, endereço e contato.">
+  <meta name="description" content="Céu das Matas, igreja do Santo Daime no Tarumã, em Manaus. Calendário de trabalhos, hinários, contribuição, endereço e contato.">
   <meta name="theme-color" content="#1F4A2C">
   <meta property="og:title" content="Céu das Matas · Manaus">
   <meta property="og:description" content="Igreja do Santo Daime no Tarumã, em Manaus. Calendário de trabalhos e contato.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:image" content="img/rio-1600.webp">
+  <meta property="og:image" content="img/salao-1200.webp">
   <link rel="icon" href="img/selo.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/open-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="css/stage.css">
   <link rel="stylesheet" href="css/site.css">
   <script type="application/ld+json">
   {
@@ -35,63 +37,154 @@
 <body>
   <a class="pular" href="#calendario">Pular para o calendário</a>
 
-  <header class="hero" id="topo">
-    <div class="hero__campo hero__campo--ceu" aria-hidden="true"></div>
-    <div class="hero__campo hero__campo--mata" aria-hidden="true"></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-farda" viewBox="0 0 24 24"><path d="M8 3 4 5.5 2.5 10l3 1.2V21h13v-9.8l3-1.2L20 5.5 16 3c-.6 1.6-2.2 2.6-4 2.6S8.6 4.6 8 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-hora" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  </svg>
 
-    <h1 class="hero__nome">
-      <span class="linha"><span class="linha__dentro">Céu das</span></span>
-      <span class="linha"><span class="linha__dentro" data-t="Matas">Matas</span></span>
-    </h1>
-
-    <nav class="barra" aria-label="Seções">
-      <a class="barra__marca" href="#topo">
-        <img src="img/selo.svg" width="48" height="48" alt="">
-        <span>Manaus · AM</span>
-      </a>
-      <ul class="barra__links">
-        <li><a href="#calendario">Calendário</a></li>
-        <li><a href="#a-casa">A casa</a></li>
-        <li><a href="#contato">Contato</a></li>
-      </ul>
-      <a class="botao" id="botao-proximo" href="#calendario">Calendário de dezembro</a>
-    </nav>
-
-    <p class="hero__frase">Igreja do Santo Daime no Tarumã, em Manaus. Trabalhos de hinário, de farda, na doutrina do Mestre Irineu.</p>
-  </header>
+  <!-- barra fixa: aparece depois do topo, some ao descer e volta ao subir -->
+  <nav class="fixa" aria-label="Seções" data-fixa>
+    <a class="fixa__marca" href="#topo"><img src="img/selo.svg" width="32" height="32" alt=""><span class="wordmark">Céu das Matas</span></a>
+    <ul class="fixa__links">
+      <li><a href="#calendario">Calendário</a></li>
+      <li><a href="#a-casa">A casa</a></li>
+      <li><a href="#vida">Fotos</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <a class="botao" href="#calendario" data-botao-proximo>Calendário</a>
+  </nav>
 
   <main>
-    <section class="calendario" id="calendario" aria-labelledby="calendario-titulo">
-      <div class="calendario__topo">
-        <h2 id="calendario-titulo" data-sobe>Trabalhos de dezembro</h2>
-        <p class="calendario__proximo" id="proximo" data-sobe aria-live="polite">Quatro trabalhos em dezembro de 2026. Veja o dia, o hinário e a farda de cada um.</p>
+    <!-- CENA 1: a mata sobe e cobre o céu -->
+    <section class="scene hero" id="topo" data-scene="mata-sobe" data-options='{"hold": 1}' aria-label="Céu das Matas">
+      <div class="scene-stage hero__palco">
+        <div class="hero__campo hero__campo--ceu" aria-hidden="true"></div>
+        <div class="hero__campo hero__campo--mata" aria-hidden="true" data-move></div>
+
+        <h1 class="hero__nome">
+          <span class="linha"><span class="linha__dentro" data-t="Céu das">Céu das</span></span>
+          <span class="linha"><span class="linha__dentro" data-t="Matas">Matas</span></span>
+        </h1>
+
+        <div class="barra" data-move>
+          <a class="barra__marca" href="#topo"><img src="img/selo.svg" width="48" height="48" alt=""><span>Manaus · AM</span></a>
+          <ul class="barra__links">
+            <li><a href="#calendario">Calendário</a></li>
+            <li><a href="#a-casa">A casa</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+          <a class="botao" href="#calendario" data-botao-proximo>Calendário</a>
+        </div>
+
+        <p class="hero__frase">Igreja do Santo Daime no Tarumã, em Manaus. Trabalhos de hinário, de farda, na doutrina do Mestre Irineu.</p>
       </div>
-      <ul class="cartaz">
-        <li class="cartaz__item" data-data="2026-12-07" data-hora="18h30" data-hinario="O Cruzeiro, do Mestre Irineu" data-farda="farda branca" data-nome="o trabalho da Virgem da Conceição">
-          <span class="cartaz__nome">Conceição</span>
-          <span class="cartaz__fato"><strong>Segunda, 7 · 18h30</strong><span>O Cruzeiro, do Mestre Irineu · farda branca</span></span>
-        </li>
-        <li class="cartaz__item" data-data="2026-12-12" data-hinario="O Justiceiro e Nova Jerusalém" data-nome="o aniversário do Mestre">
-          <span class="cartaz__nome">O Mestre</span>
-          <span class="cartaz__fato"><strong>Sábado, 12</strong><span>O Justiceiro e Nova Jerusalém</span></span>
-        </li>
-        <li class="cartaz__item" data-data="2026-12-29" data-hora="20h30" data-hinario="O Convite" data-farda="farda azul" data-nome="o aniversário da Madrinha Júlia">
-          <span class="cartaz__nome">Madrinha Júlia</span>
-          <span class="cartaz__fato"><strong>Terça, 29 · 20h30</strong><span>O Convite · farda azul</span></span>
-        </li>
-        <li class="cartaz__item" data-data="2026-12-31" data-hinario="O Cruzeirinho e Nova Era" data-nome="o trabalho de Ano Novo">
-          <span class="cartaz__nome">Ano Novo</span>
-          <span class="cartaz__fato"><strong>Quinta, 31</strong><span>O Cruzeirinho e Nova Era</span></span>
-        </li>
-      </ul>
     </section>
 
-    <figure class="rio" aria-labelledby="rio-legenda">
-      <div class="rio__quadro">
-        <img class="rio__foto" src="img/rio-1600.webp" srcset="img/rio-800.webp 800w, img/rio-1600.webp 1600w" sizes="100vw" width="1600" height="1067" alt="Rio Amazonas visto do alto, um fio dourado serpenteando na floresta escura" loading="lazy">
+    <!-- calendário: dentro da mata -->
+    <section class="calendario" id="calendario" aria-labelledby="calendario-titulo">
+      <div class="calendario__topo">
+        <div>
+          <h2 id="calendario-titulo" data-sobe>Calendário de trabalhos</h2>
+          <p class="calendario__aviso" id="proximo" data-sobe aria-live="polite">Dezembro de 2026 e janeiro de 2027. Cada trabalho com o hinário, a farda e a hora.</p>
+        </div>
+        <p class="contagem" data-contagem hidden><span class="contagem__numero" data-numero>0</span><span class="contagem__texto" data-contagem-texto>dias para o próximo trabalho</span></p>
       </div>
-      <figcaption id="rio-legenda"><span>O Amazonas visto da Estação Espacial. A casa fica à beira dessa mata, no Tarumã.</span><span>Foto: Alexander Gerst, ESA</span></figcaption>
-    </figure>
+
+      <div class="meses">
+        <div class="mes">
+          <h3 class="mes__nome" data-sobe>Dezembro</h3>
+          <ul class="trabalhos">
+            <li class="trabalho" data-data="2026-12-07">
+              <p class="trabalho__dia"><strong>07</strong><span>segunda</span></p><!-- taste-skill-ignore: dia do mês, como no cartaz da casa -->
+              <div class="trabalho__corpo">
+                <h4>Virgem da Conceição</h4>
+                <p class="trabalho__hinario">O Cruzeiro, Mestre Irineu</p>
+                <p class="trabalho__meta"><span><svg aria-hidden="true"><use href="#i-farda"/></svg>Farda branca</span><span><svg aria-hidden="true"><use href="#i-hora"/></svg>18h30</span></p>
+              </div>
+            </li>
+            <li class="trabalho" data-data="2026-12-12">
+              <p class="trabalho__dia"><strong>12</strong><span>sábado</span></p>
+              <div class="trabalho__corpo">
+                <h4>Aniversário do Mestre</h4>
+                <p class="trabalho__hinario">O Justiceiro e Nova Jerusalém</p>
+                <p class="trabalho__meta"><span><svg aria-hidden="true"><use href="#i-farda"/></svg>Farda branca</span><span><svg aria-hidden="true"><use href="#i-hora"/></svg>18h30</span></p>
+              </div>
+            </li>
+            <li class="trabalho" data-data="2026-12-19">
+              <p class="trabalho__dia"><strong>19</strong><span>sábado</span></p>
+              <div class="trabalho__corpo">
+                <h4>Hinário da Mad. Regina</h4>
+                <p class="trabalho__hinario">O Segredo II</p>
+                <p class="trabalho__meta"><span><svg aria-hidden="true"><use href="#i-farda"/></svg>Farda azul</span><span><svg aria-hidden="true"><use href="#i-hora"/></svg>20h30</span></p>
+              </div>
+            </li>
+            <li class="trabalho" data-data="2026-12-25">
+              <p class="trabalho__dia"><strong>25</strong><span>sexta</span></p>
+              <div class="trabalho__corpo">
+                <h4>Natal</h4>
+                <p class="trabalho__hinario">O Cruzeiro, Mestre Irineu</p>
+                <p class="trabalho__meta"><span><svg aria-hidden="true"><use href="#i-farda"/></svg>Farda branca</span><span><svg aria-hidden="true"><use href="#i-hora"/></svg>18h30</span></p>
+              </div>
+            </li>
+            <li class="trabalho" data-data="2026-12-29">
+              <p class="trabalho__dia"><strong>29</strong><span>terça</span></p>
+              <div class="trabalho__corpo">
+                <h4>Aniversário Mad. Júlia</h4>
+                <p class="trabalho__hinario">O Convite</p>
+                <p class="trabalho__meta"><span><svg aria-hidden="true"><use href="#i-farda"/></svg>Farda azul</span><span><svg aria-hidden="true"><use href="#i-hora"/></svg>20h30</span></p>
+              </div>
+            </li>
+            <li class="trabalho" data-data="2026-12-31">
+              <p class="trabalho__dia"><strong>31</strong><span>quinta</span></p>
+              <div class="trabalho__corpo">
+                <h4>Ano Novo</h4>
+                <p class="trabalho__hinario">O Cruzeirinho e Nova Era</p>
+                <p class="trabalho__meta"><span><svg aria-hidden="true"><use href="#i-farda"/></svg>Farda branca</span><span><svg aria-hidden="true"><use href="#i-hora"/></svg>20h</span></p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="mes">
+          <h3 class="mes__nome" data-sobe>Janeiro</h3>
+          <ul class="trabalhos">
+            <li class="trabalho" data-data="2027-01-04">
+              <p class="trabalho__dia"><strong>04</strong><span>segunda</span></p><!-- taste-skill-ignore: dia do mês, como no cartaz da casa -->
+              <div class="trabalho__corpo">
+                <h4>Missa das Almas</h4>
+                <p class="trabalho__meta"><span><svg aria-hidden="true"><use href="#i-farda"/></svg>Farda azul</span><span><svg aria-hidden="true"><use href="#i-hora"/></svg>20h</span></p>
+              </div>
+            </li>
+            <li class="trabalho" data-data="2027-01-05">
+              <p class="trabalho__dia"><strong>05</strong><span>terça</span></p><!-- taste-skill-ignore: dia do mês, como no cartaz da casa -->
+              <div class="trabalho__corpo">
+                <h4>Dia de Reis</h4>
+                <p class="trabalho__hinario">O Cruzeiro</p>
+                <p class="trabalho__meta"><span><svg aria-hidden="true"><use href="#i-farda"/></svg>Farda branca</span><span><svg aria-hidden="true"><use href="#i-hora"/></svg>19h</span></p>
+              </div>
+            </li>
+          </ul>
+
+          <div class="contribuicao">
+            <h3 class="mes__nome" data-sobe>Contribuição</h3>
+            <ul>
+              <li data-sobe><span>Concentração e missas</span><strong>R$ 30 a R$ 50</strong></li>
+              <li data-sobe><span>Hinários e trabalhos de cura</span><strong>R$ 40 a R$ 80</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENA 2: o salão abre de uma janela até a tela inteira -->
+    <section class="scene janela" data-scene="janela" data-options='{"hold": 1.4}' aria-labelledby="janela-frase">
+      <div class="scene-stage janela__palco">
+        <p class="janela__frase" id="janela-frase" data-move>Toda a corrente sob a mesma estrela.</p>
+        <figure class="janela__quadro" data-move>
+          <img src="img/salao-2400.webp" srcset="img/salao-1200.webp 1200w, img/salao-2400.webp 2400w" sizes="100vw" width="2400" height="1800" alt="O salão do Céu das Matas visto do alto: o teto de bandeirinhas verdes, brancas e amarelas, a estrela no centro e a corrente reunida embaixo" loading="lazy" data-move>
+        </figure>
+        <p class="janela__legenda">O salão da casa, no Tarumã: o teto de bandeirinhas, a estrela e a corrente reunida.</p>
+      </div>
+    </section>
 
     <section class="casa" id="a-casa" aria-labelledby="casa-titulo">
       <div class="casa__linha">
@@ -103,43 +196,56 @@
             <div><dt>Linha</dt><dd>Santo Daime, doutrina do Mestre Irineu</dd></div>
           </dl>
         </div>
-        <p class="casa__texto" data-sobe>O Céu das Matas é uma igreja do Santo Daime na zona oeste de Manaus. Os trabalhos são de hinário, cantados em corrente e de farda, como o Mestre Irineu ensinou. O Daime da casa é feito aqui mesmo, no feitio, com o jagube e a folha da rainha.</p>
+        <div class="casa__textos">
+          <p class="casa__frase" data-fill>Trabalhos de hinário, cantados em corrente e de farda, como o Mestre Irineu ensinou.</p>
+          <p class="casa__texto" data-sobe>O Céu das Matas é uma igreja do Santo Daime na zona oeste de Manaus. O Daime da casa é feito aqui mesmo, no feitio, com o jagube e a folha da rainha.</p>
+        </div>
       </div>
       <div class="casa__linha casa__linha--registro">
         <h3 class="casa__rotulo" data-sobe>Hinários</h3>
-        <ul class="registro" data-sobe aria-label="Hinários de dezembro">
-          <li><span>O Cruzeiro</span><span>7 dez</span></li>
+        <ul class="registro" data-sobe aria-label="Hinários do calendário">
+          <li><span>O Cruzeiro</span><span>7 e 25 dez, 5 jan</span></li>
           <li><span>O Justiceiro</span><span>12 dez</span></li>
           <li><span>Nova Jerusalém</span><span>12 dez</span></li>
+          <li><span>O Segredo II</span><span>19 dez</span></li>
           <li><span>O Convite</span><span>29 dez</span></li>
           <li><span>O Cruzeirinho</span><span>31 dez</span></li>
           <li><span>Nova Era</span><span>31 dez</span></li>
         </ul>
-        <ul class="registro" data-sobe aria-label="Outros hinários cantados na casa">
-          <li><span>O Segredo II</span><span>cantado na casa</span></li>
-          <li><span>Sem Fronteira</span><span>cantado na casa</span></li>
-          <li><span>Novo Ciclo</span><span>cantado na casa</span></li>
-          <li><span>Farda branca</span><span>datas festivas</span></li>
-          <li><span>Farda azul</span><span>trabalhos comuns</span></li>
+        <ul class="registro" data-sobe aria-label="Trabalhos da casa">
+          <li><span>Concentração</span><span>trabalho de silêncio</span></li>
+          <li><span>Hinário</span><span>cantado e bailado</span></li>
+          <li><span>Missa</span><span>pelas almas</span></li>
+          <li><span>Trabalho de cura</span><span>com o Daime</span></li>
+          <li><span>Feitio</span><span>jagube e rainha</span></li>
         </ul>
       </div>
     </section>
 
-    <section class="mata" id="da-mata" aria-labelledby="mata-titulo">
-      <ul class="mural">
-        <li class="ladrilho ladrilho--mata"><h2 id="mata-titulo" class="ladrilho__palavra">Da mata</h2><span class="ladrilho__legenda">o que a floresta dá à casa</span></li>
-        <li class="ladrilho ladrilho--foto"><img src="img/jagube-flor-800.webp" width="800" height="590" alt="Flores rosa e brancas do jagube" loading="lazy"><span class="ladrilho__etiqueta">Flor do jagube</span></li>
-        <li class="ladrilho ladrilho--claro"><span class="ladrilho__palavra">Jagube</span><span class="ladrilho__legenda">o cipó, Banisteriopsis caapi</span></li>
-        <li class="ladrilho ladrilho--foto"><img src="img/rainha-800.webp" width="800" height="1067" alt="Folhas largas e brilhantes da rainha" loading="lazy"><span class="ladrilho__etiqueta">Folha da rainha</span></li>
-        <li class="ladrilho ladrilho--petroleo"><span class="ladrilho__palavra">Rainha</span><span class="ladrilho__legenda">a folha, Psychotria viridis</span></li>
-        <li class="ladrilho ladrilho--claro"><span class="ladrilho__palavra">Feitio</span><span class="ladrilho__legenda">onde o Daime é feito</span></li>
-        <li class="ladrilho ladrilho--foto"><img src="img/jagube-folha-800.webp" width="800" height="600" alt="Broto novo do jagube contra o fundo verde" loading="lazy"><span class="ladrilho__etiqueta">Broto do jagube</span></li>
-        <li class="ladrilho ladrilho--mata"><span class="ladrilho__palavra">Hinário</span><span class="ladrilho__legenda">cantado em corrente</span></li>
-        <li class="ladrilho ladrilho--foto"><img src="img/tucano-800.webp" width="800" height="533" alt="Tucano-toco pousado num galho" loading="lazy"><span class="ladrilho__etiqueta">Tucano no Encontro das Águas</span></li>
-        <li class="ladrilho ladrilho--petroleo"><span class="ladrilho__palavra">Farda</span><span class="ladrilho__legenda">branca nas festas, azul no dia a dia</span></li>
-        <li class="ladrilho ladrilho--foto"><img src="img/rainha-vaso-800.webp" width="800" height="800" alt="Muda de rainha num vaso" loading="lazy"><span class="ladrilho__etiqueta">Muda de rainha</span></li>
-        <li class="ladrilho ladrilho--link"><a href="https://www.instagram.com/ceudasmatas/" rel="noopener"><span class="ladrilho__palavra">Fotos</span><span class="ladrilho__legenda">da casa no Instagram</span></a></li>
-      </ul>
+    <div class="faixa" aria-hidden="true">
+      <div class="faixa__trilho" data-faixa>
+        <span>Jagube · Rainha · Feitio · Hinário · Farda · Bailado · Corrente · </span><span>Jagube · Rainha · Feitio · Hinário · Farda · Bailado · Corrente · </span>
+      </div>
+    </div>
+
+    <!-- CENA 3: a galeria anda para o lado -->
+    <section class="vida" id="vida" aria-labelledby="vida-titulo" data-lateral>
+      <div class="vida__palco">
+        <div class="vida__topo">
+          <h2 id="vida-titulo" data-sobe>A vida da casa</h2>
+          <p data-sobe>Bailado, feitio, música e o salão em dezembro.</p>
+        </div>
+        <ul class="vida__trilho" tabindex="0" aria-label="Fotos da casa">
+          <li class="vida__item"><video src="img/bailado.mp4" poster="img/bailado-poster.webp" width="540" height="960" autoplay muted loop playsinline preload="metadata" aria-label="Bailado de farda branca no salão do Céu das Matas"></video><span>Bailado de farda branca</span></li>
+          <li class="vida__item"><img src="img/feitio-jagube-800.webp" width="800" height="1067" alt="Irmãos da casa carregando juntos um tronco de jagube pela mata" loading="lazy"><span>Colheita do jagube para o feitio</span></li>
+          <li class="vida__item"><img src="img/musicos-800.webp" width="800" height="1067" alt="Músicos de farda tocando violão durante o hinário" loading="lazy"><span>Os músicos do hinário</span></li>
+          <li class="vida__item vida__item--largo"><img src="img/trabalho-farda-800.webp" width="800" height="600" alt="Irmãs de farda branca e faixa verde cantando com o hinário na mão" loading="lazy"><span>Trabalho de farda branca</span></li>
+          <li class="vida__item"><img src="img/jagube-flor-800.webp" width="800" height="590" alt="Flores rosa e brancas do jagube" loading="lazy"><span>Flor do jagube, Banisteriopsis caapi</span></li>
+          <li class="vida__item vida__item--largo"><img src="img/salao-natal-800.webp" width="800" height="450" alt="O salão enfeitado em dezembro, com a árvore de Natal e a corrente de farda" loading="lazy"><span>O salão em dezembro</span></li>
+          <li class="vida__item"><img src="img/rainha-800.webp" width="800" height="1067" alt="Folhas largas e brilhantes da rainha" loading="lazy"><span>Folha da rainha, Psychotria viridis</span></li>
+          <li class="vida__item vida__item--largo"><img src="img/altar-800.webp" width="800" height="450" alt="A mesa do trabalho com a corrente e os músicos em volta" loading="lazy"><span>A mesa do trabalho</span></li>
+        </ul>
+      </div>
     </section>
 
     <section class="contato" id="contato" aria-labelledby="contato-titulo">
@@ -147,7 +253,7 @@
         <h2 id="contato-titulo">Fale com a casa</h2>
         <p>Vai ao primeiro trabalho? Mande uma mensagem antes, pelo Instagram.</p>
       </div>
-      <a class="contato__arroba" href="https://www.instagram.com/ceudasmatas/" rel="noopener" data-sobe>@ceudasmatas</a>
+      <a class="contato__arroba" href="https://www.instagram.com/ceudasmatas/" rel="noopener">@ceudasmatas</a>
       <div class="contato__pe" data-sobe>
         <p>Rua Caravelle, 13E · Tarumã<br>Manaus, Amazonas</p>
         <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Caravelle%2013E%20Tarum%C3%A3%20Manaus" rel="noopener">Como chegar</a><br><a href="https://www.instagram.com/ceudasmatas/" rel="noopener">Instagram</a></p>
@@ -166,10 +272,10 @@
       <ul class="rodape__secoes">
         <li><a href="#calendario">Calendário</a></li>
         <li><a href="#a-casa">A casa</a></li>
-        <li><a href="#da-mata">Da mata</a></li>
+        <li><a href="#vida">Fotos</a></li>
         <li><a href="#contato">Contato</a></li>
       </ul>
-      <p class="creditos">Fotos: <a href="https://commons.wikimedia.org/wiki/File:Amazon_River_-_2018.jpg">“Amazon River - 2018”</a>, Alexander Gerst, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=9851350">“3209-Banisteriopsis caapi-Teplice BZ”</a>, Vojtěch Zavadil, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=71944941">“Banisteriopsis caapi leaves”</a>, Forest e Kim Starr, <a href="https://creativecommons.org/licenses/by/3.0/us/deed.en">CC BY 3.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=107353944">“Psychotria viridis leaves”</a> e <a href="https://commons.wikimedia.org/w/index.php?curid=81851375">“Psychotria viridis”</a>, M.Aurelius, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en/">CC0</a> e <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:006_Toco_toucan_in_Encontro_das_%C3%81guas_State_Park_Photo_by_Giles_Laurent.jpg">“Toco toucan in Encontro das Águas State Park”</a>, Giles Laurent, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>. Todas via Wikimedia Commons.</p>
+      <p class="creditos">Fotos e vídeo da casa: acervo do Céu das Matas. Flor do jagube: <a href="https://commons.wikimedia.org/w/index.php?curid=9851350">“3209-Banisteriopsis caapi-Teplice BZ”</a>, Vojtěch Zavadil, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Folha da rainha: <a href="https://commons.wikimedia.org/w/index.php?curid=107353944">“Psychotria viridis leaves”</a>, M.Aurelius, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en/">CC0</a>. Ambas via Wikimedia Commons.</p>
     </div>
     <div class="rodape__fim">
       <p>© 2026 Céu das Matas</p>
@@ -179,6 +285,9 @@
 
   <script src="js/vendor/gsap.min.js" defer></script>
   <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/vendor/lenis.min.js" defer></script>
+  <script src="js/vendor/stage.js" defer></script>
+  <script src="js/cenas.js" defer></script>
   <script src="js/site.js" defer></script>
 </body>
 </html>
