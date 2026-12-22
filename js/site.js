@@ -159,6 +159,8 @@
 
   /* ---------- movimento ---------- */
   function animar(dias) {
+    var nomeCalmo = document.querySelector(".hero__nome");
+    if (calmo || !window.gsap) { if (nomeCalmo) nomeCalmo.classList.add("subiu"); }
     if (calmo) {
       // quem pede menos movimento vê o bailado parado, com o botão de tocar do navegador
       document.querySelectorAll("video[autoplay]").forEach(function (v) { v.pause(); v.controls = true; });
@@ -168,14 +170,23 @@
     var gsap = window.gsap;
 
     // o nome sobe de trás da própria linha
-    var tl = gsap.timeline({ defaults: { ease: "expo.out" } });
+    var nomeTopo = document.querySelector(".hero__nome");
+    var tl = gsap.timeline({ defaults: { ease: "expo.out" }, onComplete: function () { if (nomeTopo) nomeTopo.classList.add("subiu"); } });
     var linhas = document.querySelectorAll(".hero__nome .linha__dentro");
     tl.from(linhas[0], { yPercent: 110, duration: 1 })
       .from(linhas[1], { yPercent: 110, duration: 1 }, 0.12)
       .from(".hero__campo--mata", { yPercent: 12, duration: 1.2, ease: "expo.out" }, 0)
+      .fromTo(".relevo.hero__nome", { "--d": 0 }, { "--d": 1, duration: 1.4, ease: "expo.out" }, 0.35)
       .from([".barra", ".hero__frase"], { y: 18, autoAlpha: 0, duration: 0.7, ease: "power2.out", stagger: 0.08 }, 0.55);
 
+    luz();
     if (!window.ScrollTrigger) return;
+
+    // o relevo do rodapé cresce quando o nome aparece
+    gsap.fromTo(".rodape__nome", { "--d": 0 }, {
+      "--d": 1, duration: 1.4, ease: "expo.out",
+      scrollTrigger: { trigger: ".rodape", start: "top 75%", once: true }
+    });
 
     // cada seção: título, depois texto, depois o resto
     document.querySelectorAll("main section").forEach(function (secao) {
@@ -222,6 +233,25 @@
       yPercent: 40, autoAlpha: 0, duration: 1.1, ease: "expo.out",
       scrollTrigger: { trigger: ".rodape", start: "top 85%", once: true }
     });
+  }
+
+  /* ---------- a luz do relevo segue o ponteiro (só mouse) ---------- */
+  function luz() {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    var nomes = document.querySelectorAll(".relevo");
+    var gsap = window.gsap;
+    var vaiX = [], vaiY = [];
+    nomes.forEach(function (el) {
+      vaiX.push(gsap.quickTo(el, "--lx", { duration: 0.8, ease: "power3.out" }));
+      vaiY.push(gsap.quickTo(el, "--ly", { duration: 0.8, ease: "power3.out" }));
+    });
+    window.addEventListener("pointermove", function (e) {
+      // a luz fica do lado do ponteiro; a espessura aparece do lado oposto
+      var x = 0.5 + 0.6 * (window.innerWidth / 2 - e.clientX) / (window.innerWidth / 2);
+      var y = 0.5 + 0.6 * (window.innerHeight / 2 - e.clientY) / (window.innerHeight / 2);
+      vaiX.forEach(function (f) { f(x); });
+      vaiY.forEach(function (f) { f(y); });
+    }, { passive: true });
   }
 
   function iniciar() {

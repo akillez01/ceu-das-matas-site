@@ -118,8 +118,10 @@ section[id] { scroll-margin-top: var(--fixa); }
   .fixa__links a:hover, .barra__links a:hover { text-decoration-color: currentColor; }
 }
 
-/* ---------- CENA 1: o topo, a linha d'água ---------- */
-.hero { --linha-dagua: 50%; background: var(--mata); }
+/* ---------- CENA 1: o topo, o céu sobre a mata ---------- */
+/* O nome fica inteiro no céu, em alto-relevo; a mata começa logo abaixo dele.
+   Ao rolar, a mata sobe e cobre o céu, e o nome troca de cor inteiro ao ser alcançado. */
+.hero { --linha-dagua: 64%; background: var(--mata); }
 .hero__palco { position: relative; height: 100svh; min-height: 560px; overflow: hidden; }
 .hero__campo { position: absolute; inset: 0; pointer-events: none; }
 .hero__campo--ceu { background: var(--ceu); }
@@ -127,25 +129,39 @@ section[id] { scroll-margin-top: var(--fixa); }
 
 .hero__nome {
   position: absolute; left: 0; right: 0; z-index: 1;
-  /* a linha d'água corta o meio da segunda linha: 1ª linha (.9em) + respiro (.02em) + meia linha (.45em) */
-  top: calc(var(--linha-dagua) - 1.37em);
+  /* as duas linhas (1.82em) terminam um respiro acima da mata */
+  top: calc(var(--linha-dagua) - 1.82em - clamp(28px, 4vh, 56px));
   font: 900 var(--t-nome)/.9 var(--marca);
   letter-spacing: -.02em;
   text-transform: uppercase;
   text-align: center;
-  color: var(--petroleo);
 }
-.linha { display: block; overflow: hidden; padding-bottom: .02em; }
-.linha__dentro { display: block; position: relative; }
-.linha:nth-child(1) .linha__dentro { --corte: 1; }
-.linha:nth-child(2) .linha__dentro { --corte: .5; }
-/* a parte da linha que já está dentro da mata é a mesma linha repintada em claro */
-.linha__dentro[data-t]::after {
-  content: attr(data-t);
-  position: absolute; inset: 0;
-  color: var(--sobre-mata);
-  clip-path: inset(calc(var(--corte) * 100%) 0 0 0);
+.linha { display: block; padding: 0 .1em .12em; margin: 0 -.1em -.1em; }
+/* a máscara só existe enquanto o nome sobe; depois sai, para não cortar o relevo */
+.js .hero__nome:not(.subiu) .linha { overflow: hidden; }
+.linha__dentro { display: block; }
+
+/* Alto-relevo: a letra é um bloco com espessura. Seis camadas na cor funda dão a lateral,
+   uma sombra larga e baixa assenta o bloco no fundo. --lx/--ly: de onde vem a luz (-1 a 1);
+   --d: a espessura (0 a 1). O script move a luz com o ponteiro e faz a letra crescer ao carregar. */
+.relevo {
+  --tinta-nome: var(--petroleo);
+  --funda: #001F29;
+  --assento: rgb(0 31 41 / .22);
+  --lx: 1; --ly: 1; --d: 1;
+  --p: calc(var(--d) * .0085em);
+  color: var(--tinta-nome);
+  text-shadow: /* taste-skill-ignore: alto-relevo pedido pela casa */
+    calc(var(--lx) * var(--p) * 1) calc(var(--ly) * var(--p) * 1) 0 var(--funda),
+    calc(var(--lx) * var(--p) * 2) calc(var(--ly) * var(--p) * 2) 0 var(--funda),
+    calc(var(--lx) * var(--p) * 3) calc(var(--ly) * var(--p) * 3) 0 var(--funda),
+    calc(var(--lx) * var(--p) * 4) calc(var(--ly) * var(--p) * 4) 0 var(--funda),
+    calc(var(--lx) * var(--p) * 5) calc(var(--ly) * var(--p) * 5) 0 var(--funda),
+    calc(var(--lx) * var(--p) * 6) calc(var(--ly) * var(--p) * 6) 0 var(--funda),
+    calc(var(--lx) * var(--p) * 9) calc(var(--ly) * var(--p) * 11) calc(var(--p) * 10) var(--assento); /* taste-skill-ignore: alto-relevo pedido pela casa */
 }
+.hero__nome { transition: color 380ms ease, text-shadow 380ms ease; }
+.hero__nome.na-mata { --tinta-nome: var(--sobre-mata); --funda: #0C2414; --assento: rgb(0 0 0 / .28); }
 
 .barra {
   position: absolute; top: var(--m); left: var(--m); right: var(--m); z-index: 2;
@@ -157,7 +173,8 @@ section[id] { scroll-margin-top: var(--fixa); }
 .barra__links { display: flex; gap: 24px; font-size: var(--t-nota); font-weight: 600; color: var(--petroleo); }
 
 .hero__frase {
-  position: absolute; left: var(--m); right: var(--m); bottom: 40px; z-index: 1;
+  position: absolute; left: var(--m); right: var(--m); z-index: 1;
+  top: calc(var(--linha-dagua) + clamp(32px, 6vh, 72px));
   max-width: 34em; margin: 0 auto;
   text-align: center; font-size: var(--t-lead); line-height: 1.45;
   color: var(--sobre-mata);
@@ -314,7 +331,7 @@ section[id] { scroll-margin-top: var(--fixa); }
 
 /* ---------- rodapé, revelado por baixo da página ---------- */
 .rodape { padding: 136px var(--m) 32px; background: var(--ceu); color: var(--petroleo); display: flex; flex-direction: column; }
-.rodape__nome { font: 900 clamp(40px, 10.2vw, 172px)/.9 var(--marca); letter-spacing: -.02em; text-transform: uppercase; white-space: nowrap; }
+.rodape__nome { font: 900 clamp(40px, 10.2vw, 172px)/.9 var(--marca); letter-spacing: -.02em; text-transform: uppercase; white-space: nowrap; padding-bottom: .08em; }
 .rodape__linha { display: grid; grid-template-columns: 5fr 2fr 5fr; gap: 32px var(--m); margin-top: 72px; }
 .rodape__lugares { display: grid; gap: 6px; font-size: var(--t-lead); font-weight: 600; }
 .rodape__lugares a, .rodape__secoes a { text-decoration: none; }
@@ -341,12 +358,12 @@ section[id] { scroll-margin-top: var(--fixa); }
 
 /* ---------- celular ---------- */
 @media (max-width: 640px) {
-  .hero { --linha-dagua: 46%; }
+  .hero { --linha-dagua: 60%; }
   :root { --t-nome: 17vw; --fixa: 56px; }
   .botao { padding: 8px 14px; }
   .barra__marca span, .fixa__marca .wordmark { display: none; }
   .barra__marca img { width: 40px; height: 40px; }
-  .hero__frase { text-align: left; font-size: var(--t-corpo); bottom: 28px; }
+  .hero__frase { text-align: left; font-size: var(--t-corpo); }
 
   .trabalho { grid-template-columns: 76px 1fr; gap: 14px; padding: 12px 14px 12px 12px; }
   .trabalho__dia strong { font-size: 30px; }

@@ -5,8 +5,10 @@ Leia antes de mexer no visual. Direção sorteada pela skill `design-ui`: **type
 
 ## Ideia
 O nome da casa é uma paisagem: céu em cima, mata embaixo. O topo é dividido em dois campos
-(céu claro e mata verde) e "CÉU DAS MATAS" atravessa a linha d'água. A metade de baixo de "MATAS"
-é a mesma linha repintada em claro (`.linha__dentro[data-t]::after`), não uma segunda cópia do texto.
+(céu claro e mata verde, linha d'água em 64%, 60% no celular). "CÉU DAS MATAS" fica inteiro no céu,
+em alto-relevo (`.relevo`: seis camadas de text-shadow em tom escuro mais uma sombra de assento).
+A espessura cresce ao carregar (`--d` de 0 a 1) e a luz segue o ponteiro (`--lx`, `--ly`).
+O nome nunca é cortado entre as duas cores: ele troca de cor inteiro (`.na-mata`).
 
 ## Cor (tokens em css/site.css)
 - `--ceu` #EEF3F4: fundo. `--ceu-2` #DCE6E2: um degrau abaixo.
@@ -27,10 +29,11 @@ parágrafo, hinários) → Faixa de palavras → A vida da casa (galeria lateral
 → Contato (o @ em letra grande) → Rodapé (o nome de novo, endereço, créditos).
 
 ## Movimento (GSAP e Lenis em js/vendor; cenas em js/cenas.js, o resto em js/site.js)
-- Cena 1 "mata-sobe": a linha d'água sobe até o topo e repinta o nome em claro (`--agua`, `--corte`).
+- Cena 1 "mata-sobe": a linha d'água sobe até o topo (`--agua`); quando passa do meio do nome,
+  ele vira relevo claro sobre a mata (`.na-mata`).
 - Cena 2 "janela": a foto do salão abre de `inset(26% 28%)` até a tela inteira; a frase sai antes.
 - Galeria lateral presa à rolagem em telas ≥ 900px; no celular, fileira nativa com snap.
-- Ao carregar, o nome sobe de trás da linha; seções, cartões e fotos entram uma vez, em sequência;
+- Ao carregar, o nome sobe e ganha relevo; seções, cartões e fotos entram uma vez, em sequência;
   o contador de dias conta até o número; a frase de "A casa" enche de cor (scroll timeline).
 - Barra fixa depois do topo: some ao descer, volta ao subir. Faixa de palavras em loop lento.
 - Só transform, opacity e clip-path. Com `prefers-reduced-motion` ou sem script, tudo fica parado e visível.
@@ -39,4 +42,5 @@ parágrafo, hinários) → Faixa de palavras → A vida da casa (galeria lateral
 Degradês, vidro, brilhos, sombras paradas, violeta/índigo, emoji, rótulos pequenos em caixa alta,
 numeração 01/02, linhas finas, monoespaçada, cards com ícone, dados inventados.
 Exceção pedida pela casa: os cartões do calendário seguem o cartaz (dia com zero, "07", e os ícones
-de farda e hora). O inspetor roda com `--allow icon-cards,numbering` por isso.
+de farda e hora), e o nome da casa em alto-relevo (text-shadow, só em `.relevo`).
+O inspetor roda com `--allow icon-cards,numbering,text-shadow` por isso.
